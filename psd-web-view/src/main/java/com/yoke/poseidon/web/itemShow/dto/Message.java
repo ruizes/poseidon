@@ -18,47 +18,59 @@ public class Message implements Serializable {
 
 	private Object data;
 
-    public static long getSerialVersionUID() {
-        return serialVersionUID;
-    }
-
-    public int getCode() {
-        return code;
-    }
-
-    public void setCode(int code) {
-        this.code = code;
-    }
-
-    public String getMsg() {
-        return msg;
-    }
-
-    public void setMsg(String msg) {
-        this.msg = msg;
-    }
-
-    public Object getData() {
-        return data;
-    }
-
-    public void setData(Object data) {
-        this.data = data;
-    }
-
-    private Message(int code, String msg, Object data) {
-		this.code = code;
-		this.msg = msg;
-		this.data = data;
-	}
-
+	/**
+	 * 普通返回
+	 * @param data 获取的数据
+	 */
 	public static Message success(Object data) {
 		return new Message(HttpStatus.OK.value(), HttpStatus.OK.getReasonPhrase(), data);
 	}
 
+	public static Message success(String msg, Object data) {
+		return new Message(HttpStatus.OK.value(), msg, data);
+	}
+
+	/**
+	 * 普通返回错误的数据
+	 */
 	public static Message failed() {
 		return new Message(HttpStatus.INTERNAL_SERVER_ERROR.value(),
 				HttpStatus.INTERNAL_SERVER_ERROR.getReasonPhrase(), null);
+	}
+
+	public static Message failed(String msg) {
+		return new Message(HttpStatus.INTERNAL_SERVER_ERROR.value(), msg, null);
+	}
+
+
+	public int getCode() {
+		return code;
+	}
+
+	public void setCode(int code) {
+		this.code = code;
+	}
+
+	public String getMsg() {
+		return msg;
+	}
+
+	public void setMsg(String msg) {
+		this.msg = msg;
+	}
+
+	public Object getData() {
+		return data;
+	}
+
+	public void setData(Object data) {
+		this.data = data;
+	}
+
+	private Message(int code, String msg, Object data) {
+		this.code = code;
+		this.msg = msg;
+		this.data = data;
 	}
 
 	@Override
