@@ -42,7 +42,6 @@ public class Message implements Serializable {
 		return new Message(HttpStatus.INTERNAL_SERVER_ERROR.value(), msg, null);
 	}
 
-
 	public int getCode() {
 		return code;
 	}
@@ -71,6 +70,9 @@ public class Message implements Serializable {
 		this.code = code;
 		this.msg = msg;
 		this.data = data;
+	}
+
+	Message() {
 	}
 
 	@Override
