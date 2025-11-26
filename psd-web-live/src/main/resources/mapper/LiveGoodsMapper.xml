@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.yoke.poseidon.live.mapper.LiveGoodsMapper">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="com.yoke.poseidon.live.entity.LiveGoods">
+        <id column="id" property="id"/>
+        <result column="live_id" property="liveId"/>
+        <result column="room_id" property="roomId"/>
+        <result column="goods_id" property="goodsId"/>
+        <result column="goods_name" property="goodsName"/>
+        <result column="goods_price" property="goodsPrice"/>
+        <result column="goods_image" property="goodsImage"/>
+        <result column="goods_url" property="goodsUrl"/>
+        <result column="sort_order" property="sortOrder"/>
+        <result column="is_on_shelf" property="isOnShelf"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        id, live_id, room_id, goods_id, goods_name, goods_price, goods_image, goods_url, sort_order, is_on_shelf, create_time, update_time
+    </sql>
+
+    <!-- 查询单个 -->
+    <select id="selectById" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from live_goods
+        where id = #{id}
+    </select>
+
+    <!-- 查询多个 -->
+    <select id="selectList" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from live_goods
+        <where>
+            <if test="liveId != null">and live_id = #{liveId}</if>
+            <if test="roomId != null">and room_id = #{roomId}</if>
+            <if test="goodsId != null">and goods_id = #{goodsId}</if>
+            <if test="isOnShelf != null">and is_on_shelf = #{isOnShelf}</if>
+        </where>
+        order by sort_order asc, create_time desc
+    </select>
+
+    <!-- 新增 -->
+    <insert id="insert" parameterType="com.yoke.poseidon.live.entity.LiveGoods" useGeneratedKeys="true" keyProperty="id">
+        insert into live_goods
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            live_id,
+            room_id,
+            goods_id,
+            goods_name,
+            goods_price,
+            goods_image,
+            goods_url,
+            sort_order,
+            is_on_shelf,
+            create_time,
+            update_time
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            #{liveId},
+            #{roomId},
+            #{goodsId},
+            #{goodsName},
+            #{goodsPrice},
+            #{goodsImage},
+            #{goodsUrl},
+            #{sortOrder},
+            #{isOnShelf},
+            now(),
+            now()
+        </trim>
+    </insert>
+
+    <!-- 修改 -->
+    <update id="updateById" parameterType="com.yoke.poseidon.live.entity.LiveGoods">
+        update live_goods
+        <set>
+            <if test="liveId != null">live_id = #{liveId},</if>
+            <if test="roomId != null">room_id = #{roomId},</if>
+            <if test="goodsId != null">goods_id = #{goodsId},</if>
+            <if test="goodsName != null">goods_name = #{goodsName},</if>
+            <if test="goodsPrice != null">goods_price = #{goodsPrice},</if>
+            <if test="goodsImage != null">goods_image = #{goodsImage},</if>
+            <if test="goodsUrl != null">goods_url = #{goodsUrl},</if>
+            <if test="sortOrder != null">sort_order = #{sortOrder},</if>
+            <if test="isOnShelf != null">is_on_shelf = #{isOnShelf},</if>
+            update_time = now()
+        </set>
+        where id = #{id}
+    </update>
+
+    <!-- 删除 -->
+    <delete id="deleteById">
+        delete from live_goods where id = #{id}
+    </delete>
+
+    <!-- 根据房间ID查询直播商品 -->
+    <select id="selectByRoomId" parameterType="java.lang.String" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from live_goods
+        where room_id = #{roomId}
+        order by sort_order asc, create_time desc
+    </select>
+
+    <!-- 根据房间ID和上架状态查询直播商品 -->
+    <select id="selectByRoomIdAndOnShelf" parameterType="java.util.Map" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from live_goods
+        where room_id = #{roomId} and is_on_shelf = #{isOnShelf}
+        order by sort_order asc, create_time desc
+    </select>
+
+    <!-- 根据直播ID查询直播商品 -->
+    <select id="selectByLiveId" parameterType="java.lang.Long" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from live_goods
+        where live_id = #{liveId}
+        order by sort_order asc, create_time desc
+    </select>
+
+    <!-- 根据商品ID查询直播商品 -->
+    <select id="selectByGoodsId" parameterType="java.lang.Long" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from live_goods
+        where goods_id = #{goodsId}
+        order by sort_order asc, create_time desc
+    </select>
+
+    <!-- 更新商品上架状态 -->
+    <update id="updateOnShelfStatus" parameterType="java.util.Map">
+        update live_goods
+        set is_on_shelf = #{isOnShelf}, update_time = now()
+        where id = #{id}
+    </update>
+
+    <!-- 更新商品排序 -->
+    <update id="updateSortOrder" parameterType="java.util.Map">
+        update live_goods
+        set sort_order = #{sortOrder}, update_time = now()
+        where id = #{id}
+    </update>
+
+    <!-- 删除房间内的所有商品 -->
+    <delete id="deleteByRoomId" parameterType="java.lang.String">
+        delete from live_goods where room_id = #{roomId}
+    </delete>
+</mapper>

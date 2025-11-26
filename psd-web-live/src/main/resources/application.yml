@@ -1,0 +1,49 @@
+server:
+  port: 9300
+
+spring:
+  application:
+    name: psd-web-live
+  datasource:
+    url: jdbc:mysql://${db.server}:${db.port}/${db.database}?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai
+    username: ${db.username}
+    password: ${db.password}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  redis:
+    host: redis
+    port: 6379
+    password: 
+    database: 0
+  cloud:
+    nacos:
+      discovery:
+        server-addr: localhost:8848
+
+mybatis-plus:
+  mapper-locations: classpath*:mapper/**/*.xml
+  type-aliases-package: com.yoke.poseidon.live.entity
+  configuration:
+    map-underscore-to-camel-case: true
+
+logging:
+  level:
+    com.yoke.poseidon.live.mapper: debug
+
+feign:
+  client:
+    config:
+      default:
+        connectTimeout: 5000
+        readTimeout: 5000
+  hystrix:
+    enabled: true
+
+ribbon:
+  ReadTimeout: 5000
+  ConnectTimeout: 5000
+
+# 直播相关配置
+live:
+  rtmp-server: rtmp://localhost:1935/live
+  hls-server: http://localhost:8080/hls
+  stream-key-prefix: poseidon_
